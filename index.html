@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#04101F">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>一路向北｜中山 → 哈尔滨 · 亚布力 8天7晚</title>
+<style>
+  :root{
+    --serif:"Playfair Display","Didot","Bodoni MT","Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","SF Mono","Cascadia Mono","Roboto Mono",Consolas,"Liberation Mono",monospace;
+
+    --bg:#F0F9FF; --surface:#FFFFFF; --surface-2:#E8F2F8; --ink:#0C4A6E; --ink-2:#475569;
+    --line:#BAE6FD; --primary:#0369A1; --on-primary:#FFFFFF; --accent:#C2410C; --on-accent:#FFFFFF; --accent-hover:#9A3412; --on-accent-hover:#FFFFFF;
+    --hero-ink:#F0F9FF; --hero-dim:#9CC9E8;
+    --radius:20px; --maxw:1040px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#06182B; --surface:#0E2438; --surface-2:#132C45; --ink:#E6F4FF; --ink-2:#9FB6CC;
+      --line:#1E3A55; --primary:#38BDF8; --on-primary:#06182B; --accent:#FB923C; --on-accent:#1A0E05; --accent-hover:#FDBA74; --on-accent-hover:#1A0E05;
+      --hero-ink:#F0F9FF; --hero-dim:#9CC9E8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:.01em;margin:0}
+  p{margin:0}
+  .nowrap{white-space:nowrap}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ---------- Hero / Aurora ---------- */
+  .hero{position:relative;overflow:hidden;background:#04101F;color:var(--hero-ink);isolation:isolate}
+  .aurora{position:absolute;inset:-20% -10%;z-index:-1;filter:blur(70px);opacity:.85;pointer-events:none}
+  .aurora span{position:absolute;border-radius:50%;mix-blend-mode:screen}
+  .aurora .a1{width:62%;height:46%;left:-8%;top:2%;background:radial-gradient(closest-side,#22D3EE,transparent 72%);animation:drift1 26s ease-in-out infinite alternate}
+  .aurora .a2{width:52%;height:42%;right:-6%;top:12%;background:radial-gradient(closest-side,#38BDF8,transparent 72%);animation:drift2 32s ease-in-out infinite alternate}
+  .aurora .a3{width:44%;height:36%;left:28%;bottom:-14%;background:radial-gradient(closest-side,#A78BFA,transparent 72%);opacity:.7;animation:drift3 38s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate3d(10%,8%,0) scale(1.15)}}
+  @keyframes drift2{to{transform:translate3d(-12%,10%,0) scale(1.08)}}
+  @keyframes drift3{to{transform:translate3d(8%,-10%,0) scale(1.2)}}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:64px 24px 56px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--hero-dim);text-transform:uppercase}
+  .hero h1{font-size:clamp(44px,8vw,84px);line-height:1.02;margin:18px 0 6px;font-weight:900}
+  .hero h1 em{font-style:normal;color:#FDBA74}
+  .h1-sub{display:block;font-family:var(--sans);font-weight:500;font-size:clamp(15px,2.2vw,20px);letter-spacing:.14em;color:var(--hero-dim);margin-top:16px}
+  .lede{max-width:36em;margin-top:20px;font-size:17px;line-height:1.85;color:#D6E9F8}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:28px;font-size:14px;color:#D6E9F8}
+  .hero-meta b{color:#fff;font-weight:600}
+  .hero-meta span{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-size:15.5px;font-weight:600;text-decoration:none;transition:transform .2s ease,background-color .2s ease,color .2s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-hover);color:var(--on-accent-hover)}
+  .btn-ghost{background:rgba(255,255,255,.10);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;margin:40px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-stats div{flex:1 1 160px;padding-right:24px}
+  .hero-stats div + div{padding-left:24px;border-left:1px solid rgba(255,255,255,.16)}
+  .hero-stats dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--hero-dim);text-transform:uppercase}
+  .hero-stats dd{margin:6px 0 0;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+  .hero-stats dd small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--hero-dim);margin-left:4px}
+
+
+  /* hero latitude scale (desktop only) */
+  .hero-lat{display:none}
+  @media (min-width:1120px){
+    .hero-lat{display:grid;gap:26px;position:absolute;right:58px;top:50%;transform:translateY(-50%);padding-right:20px;border-right:1px solid rgba(255,255,255,.28);text-align:right;font-family:var(--mono);z-index:1}
+    .hero-lat .lat{position:relative}
+    .hero-lat .lat::after{content:"";position:absolute;right:-24px;top:7px;width:7px;height:7px;border-radius:50%;background:#FDBA74}
+    .hero-lat b{display:block;font-size:13px;letter-spacing:.08em;color:#fff;font-weight:600}
+    .hero-lat span{display:block;font-family:var(--sans);font-size:12.5px;color:var(--hero-dim);margin-top:1px}
+  }
+
+  /* ---------- Sticky TOC ---------- */
+  .toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .toc-inner{max-width:var(--maxw);margin:0 auto;padding:0 40px 0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .toc-inner::-webkit-scrollbar{display:none}
+  .toc a{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:0 14px;font-size:14px;color:var(--ink-2);text-decoration:none;border-bottom:2px solid transparent;transition:color .2s ease,border-color .2s ease}
+  .toc a:hover{color:var(--ink)}
+  .toc a[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+  /* ---------- Sections ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:0 24px 40px}
+  .section{padding-top:76px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  .section-title{font-size:clamp(30px,4.6vw,44px);line-height:1.18;margin-top:8px}
+  .section-lede{max-width:38em;margin-top:14px;color:var(--ink-2);font-size:16px}
+
+  /* ---------- Route spine ---------- */
+  .spine{list-style:none;margin:34px 0 0;padding:0;position:relative}
+  .spine::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--primary),var(--accent))}
+  .spine li{position:relative;display:grid;grid-template-columns:20px 92px 1fr auto;gap:14px;align-items:baseline;padding:14px 0}
+  .spine li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--primary);margin-left:5px;margin-top:6px}
+  .spine li.key::before{background:var(--accent);box-shadow:none}
+  .spine .s-day{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);letter-spacing:.06em}
+  .spine .s-main b{font-weight:600}
+  .spine .s-main span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+  .spine .s-val{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;color:var(--primary);white-space:nowrap}
+
+  /* ---------- Chapters ---------- */
+  .chapter{margin-top:44px;padding:40px 0 8px;border-top:1px solid var(--line)}
+  .chapter:first-of-type{border-top:none;margin-top:20px}
+  .chap-head{display:flex;align-items:flex-start;gap:22px}
+  .chap-num{font-family:var(--serif);font-size:clamp(56px,9vw,92px);line-height:.86;font-weight:900;color:var(--accent);flex:none;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .chap-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+  .chap-title{font-size:clamp(22px,3.2vw,30px);line-height:1.3;margin-top:6px}
+  .chap-lede{max-width:40em;color:var(--ink-2);margin-top:14px;font-size:15.5px}
+  .timeline{list-style:none;margin:24px 0 0;padding:0}
+  .timeline li{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:12px 0;border-top:1px solid var(--line)}
+  .timeline li:first-child{border-top:none}
+  .timeline time{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums;padding-top:2px}
+  .timeline .t-body b{font-weight:600}
+  .timeline .t-body p{font-size:14.8px;color:var(--ink-2);margin-top:2px}
+  .timeline .t-body p strong{color:var(--ink);font-weight:600}
+  .chap-foot{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .chap-foot b{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  .chap-foot .warn{color:var(--accent)}
+
+  /* ---------- Budget ---------- */
+  .seg{display:inline-flex;margin-top:26px;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:14.5px;font-weight:600;min-height:44px;padding:0 20px;border-radius:9px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(12,74,110,.14)}
+  .ledger{list-style:none;margin:26px 0 0;padding:0}
+  .ledger li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .ledger .l-name{font-weight:600}
+  .ledger .l-desc{display:block;font-size:13.8px;color:var(--ink-2);font-weight:400;margin-top:2px}
+  .ledger .l-amt{font-family:var(--mono);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ledger li.total{border-bottom:none;padding-top:20px;margin-top:4px}
+  .ledger li.total .l-name{font-family:var(--serif);font-size:22px}
+  .ledger li.total .l-amt{font-size:28px;color:var(--accent)}
+  .ledger li.save .l-amt{color:var(--primary)}
+  .ledger li.save .l-desc b{color:var(--ink);font-weight:600}
+  .note{margin-top:22px;padding:18px 20px;background:var(--surface-2);border-radius:14px;font-size:14.5px;color:var(--ink-2)}
+  .note b{color:var(--ink);font-weight:600}
+  .note + .note{margin-top:12px}
+
+  /* ---------- Booking ---------- */
+  .book{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px}
+  .book li{padding:16px 0;border-top:1px solid var(--line)}
+  .book .b-date{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .book .b-title{font-weight:600;margin-top:4px}
+  .book .b-desc{font-size:14px;color:var(--ink-2);margin-top:2px}
+  .book .b-amt{font-family:var(--mono);font-size:13.5px;color:var(--primary);font-variant-numeric:tabular-nums;margin-top:4px;display:block}
+
+  /* ---------- Gear ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin-top:26px}
+  .cols h3{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+  .cols ul{list-style:none;margin:0;padding:0}
+  .cols li{padding:10px 0 10px 22px;border-top:1px solid var(--line);position:relative;font-size:14.8px;color:var(--ink-2)}
+  .cols li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:2px;background:var(--accent)}
+  .cols li b{color:var(--ink);font-weight:600}
+
+  footer{max-width:var(--maxw);margin:56px auto 0;padding:26px 24px 48px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);line-height:1.9}
+
+  /* ---------- Reveal (progressive enhancement, content stays visible without JS) ---------- */
+  .js .reveal.in{animation:revealUp .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes revealUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .aurora span{animation:none}
+    .js .reveal.in{animation:none}
+    .btn{transition:none}
+  }
+  @media (max-width:760px){
+    .hero-inner{padding:44px 20px 40px}
+    main{padding:0 20px 32px}
+    .section{padding-top:56px}
+    .spine li{grid-template-columns:20px 62px 1fr;gap:10px}
+    .spine .s-val{grid-column:3;white-space:normal}
+    .chap-head{gap:14px}
+    .timeline li{grid-template-columns:56px 1fr;gap:12px}
+    .book{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .hero-stats div{flex:1 1 45%;padding:10px 0}
+    .hero-stats div + div{padding-left:0;border-left:none}
+    .hero-stats div:nth-child(even){padding-left:18px;border-left:1px solid rgba(255,255,255,.16)}
+  }
+  @media print{
+    .aurora,.toc,.hero-actions{display:none}
+    body{background:#fff;color:#000}
+    .js .reveal{opacity:1;transform:none}
+    .chapter{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Polar Night · 2027.01.19 — 01.26</p>
+    <h1>一路<em>向北</em><span class="h1-sub">中山 → 哈尔滨 · 亚布力 · 8天7晚</span></h1>
+    <p class="lede">两个人，绿皮车硬卧去、硬座回。在零下二十五度的极夜里，看冰、看雪、看像<span class="nowrap">极光</span>一样的灯，再滑一天雪、泡一次东北的澡。</p>
+    <div class="hero-meta">
+      <span>去程 <b>Z236</b> 广州白云 20:00 → 哈尔滨西 07:06</span>
+      <span>返程 <b>Z238</b> 哈尔滨西 21:30 → 广州白云 08:30</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#route">看路线</a>
+      <a class="btn btn-ghost" href="#budget">看预算</a>
+    </div>
+    <aside class="hero-lat" aria-hidden="true">
+      <div class="lat"><b>45°N</b><span>哈尔滨</span></div>
+      <div class="lat"><b>44°N</b><span>亚布力</span></div>
+      <div class="lat"><b>22°N</b><span>中山</span></div>
+    </aside>
+    <dl class="hero-stats">
+      <div><dt>Duration</dt><dd>8<small>天 7 晚</small></dd></div>
+      <div><dt>In the North</dt><dd>5<small>天在东北</small></dd></div>
+      <div><dt>Per Person</dt><dd>¥3,440<small>两人 ¥6,880</small></dd></div>
+      <div><dt>Night Low</dt><dd>−25<small>℃ 体感</small></dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="页面导航">
+  <div class="toc-inner">
+    <a href="#route">路线</a>
+    <a href="#d1">D1–D2 出发</a>
+    <a href="#d3">D3–D5 哈尔滨</a>
+    <a href="#d6">D6 亚布力</a>
+    <a href="#d7">D7–D8 返程</a>
+    <a href="#budget">预算</a>
+    <a href="#book">抢票</a>
+    <a href="#gear">装备</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ROUTE -->
+  <section class="section reveal" id="route">
+    <p class="kicker">Route</p>
+    <h2 class="section-title">八天，一条向北的线</h2>
+    <p class="section-lede">去程一趟硬卧直达哈尔滨，中间抽一天往返亚布力滑雪，最后坐夜车硬座回广州。全程只换一次酒店，行李不用搬来搬去。</p>
+    <ol class="spine">
+      <li><span class="s-day">D1 · 1/19</span><div class="s-main"><b>中山 → 广州白云站</b><span>广珠城际 ¥40 + 地铁 2 号线→12 号线 ¥7，约 2 小时</span></div><span class="s-val">15:00 出发</span></li>
+      <li class="key"><span class="s-day">D1 · 1/19</span><div class="s-main"><b>Z236 广州白云 → 哈尔滨西</b><span>硬卧 ¥586 / 硬座 ¥348，35 小时 06 分，第三日 07:06 到</span></div><span class="s-val">20:00 发车</span></li>
+      <li><span class="s-day">D3 · 1/21</span><div class="s-main"><b>哈尔滨 · 中央大街住 4 晚</b><span>红专街早市、冰雪大世界、虎林园、731、中华巴洛克、雪博会、洗浴</span></div><span class="s-val">07:06 到站</span></li>
+      <li><span class="s-day">D6 · 1/24</span><div class="s-main"><b>哈尔滨西 ⇄ 亚布力西</b><span>K519 去 08:40 / K7980 回 17:11，单程约 1 小时 15 分，二等座 ¥83</span></div><span class="s-val">¥166 往返</span></li>
+      <li class="key"><span class="s-day">D7 · 1/25</span><div class="s-main"><b>Z238 哈尔滨西 → 广州白云</b><span>硬座 ¥348 / 硬卧候补 ¥586，35 小时，次日 08:30 到</span></div><span class="s-val">21:30 发车</span></li>
+      <li><span class="s-day">D8 · 1/26</span><div class="s-main"><b>广州白云站 → 中山</b><span>地铁 ¥7 + 广珠城际 ¥40，约 11:00 前到家</span></div><span class="s-val">08:30 到站</span></li>
+    </ol>
+    <p class="note"><b>为什么去程是 Z236：</b>广州白云 → 哈尔滨只有 3 趟绿皮车，Z112（06:30 发）12 月 29 日起调图暂停发售且要前夜住广州，N227 要坐 44 小时；Z236 晚上发车、第三天早上到，不用多住一晚，到站直接开玩。</p>
+  </section>
+
+  <!-- D1 -->
+  <section class="section" id="days">
+    <article class="chapter reveal" id="d1">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">01</span>
+        <div>
+          <p class="chap-eyebrow">Day 1 · 1月19日 周二 · 中山 → 广州白云</p>
+          <h3 class="chap-title">下午出发，晚上上车就睡</h3>
+        </div>
+      </div>
+      <p class="chap-lede">不赶时间，下午从容出门。硬卧比硬座舒服，带好拖鞋、耳塞、眼罩和充电宝。</p>
+      <ol class="timeline">
+        <li><time>15:00</time><div class="t-body"><b>中山站 / 中山北站 → 广州南</b><p>广珠城际 C 字头，约 35–40 分钟，¥40/人。买 14:40–15:20 之间的班次。</p></div></li>
+        <li><time>15:50</time><div class="t-body"><b>广州南 → 广州白云站</b><p>地铁 2 号线（嘉禾望岗方向）→ 白云文化广场 换 12 号线（浔峰岗方向）3 站，¥7/人，约 55–60 分钟，D/E 口直入候车厅。</p></div></li>
+        <li><time>16:55</time><div class="t-body"><b>候车 + 晚餐</b><p>站内吃或打包；接满保温杯，买好两天的车上口粮：泡面、自热饭、卤蛋、榨菜、水果。</p></div></li>
+        <li><time>20:00</time><div class="t-body"><b>Z236 发车（硬卧 ¥586/人）</b><p>经停韶关东、郴州、衡阳、株洲、长沙、武昌、郑州、石家庄、天津、沈阳北，第三日 07:06 到哈尔滨西。</p></div></li>
+        <li><time>21:30</time><div class="t-body"><b>洗漱早睡</b><p>硬卧 22 点熄大灯；下车前 20 分钟把羽绒服、帽子、手套穿好。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 <b>¥1,266</b></span><span>硬卧过夜</span></p>
+    </article>
+
+    <article class="chapter reveal" id="d2">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">02</span>
+        <div>
+          <p class="chap-eyebrow">Day 2 · 1月20日 周三 · 车上</p>
+          <h3 class="chap-title">过天津、沈阳北，天亮前到哈尔滨西</h3>
+        </div>
+      </div>
+      <p class="chap-lede">全天在车上，不安排景点。下午过石家庄后雪越来越厚，晚上到天津，凌晨过沈阳北。</p>
+      <ol class="timeline">
+        <li><time>07:30</time><div class="t-body"><b>早餐 + 活动</b><p>车上热水充足；硬卧车厢可以走动、打牌、看剧。充电宝必带（≤20000mAh）。</p></div></li>
+        <li><time>12:30</time><div class="t-body"><b>午餐</b><p>自备干粮或餐车盒饭，约 ¥25–35/份。</p></div></li>
+        <li><time>16:47</time><div class="t-body"><b>过石家庄 → 保定 → 天津 20:21</b><p>窗外成片积雪，正式进入北方。</p></div></li>
+        <li><time>02:27</time><div class="t-body"><b>过沈阳北</b><p>再 4.5 小时到哈尔滨西。定 05:40 闹钟，提前收拾行李、换好厚衣服。</p></div></li>
+        <li><time>07:06</time><div class="t-body"><b>抵达哈尔滨西站</b><p>站内换好羽绒服、护耳帽、手套、雪地靴，出站。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 <b>¥0</b></span><span>车上干粮计入餐饮预算</span></p>
+    </article>
+  </section>
+
+  <!-- D3 -->
+  <section class="section" id="d3">
+    <article class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">03</span>
+        <div>
+          <p class="chap-eyebrow">Day 3 · 1月21日 周四 · 冰城初见</p>
+          <h3 class="chap-title">早市、中央大街、圣索菲亚、兆麟公园冰灯</h3>
+        </div>
+      </div>
+      <p class="chap-lede">刚下 35 小时火车，今天不排硬景点，沿着中央大街慢慢走，把最冷的第一天留给热乎的早市和免费冰灯。</p>
+      <ol class="timeline">
+        <li><time>07:10</time><div class="t-body"><b>哈尔滨西站 → 中央大街</b><p>地铁 3 号线 → 珠江路 换 2 号线 → 中央大街站，¥3/人，约 35–40 分钟；拖大件可打车，约 25 分钟 ¥30。</p></div></li>
+        <li><time>08:00</time><div class="t-body"><b>红专街早市早餐</b><p>距中央大街不到 200 米，约 5:00–9:30，人均 ¥20：油炸糕、粘豆包、豆腐脑、蛋堡、羊汤、烤红肠。8 点前人最少。</p></div></li>
+        <li><time>09:15</time><div class="t-body"><b>酒店寄存行李</b><p>中央大街附近经济连锁，约 ¥280/晚，一般 14:00 入住。</p></div></li>
+        <li><time>09:40</time><div class="t-body"><b>中央大街 → 防洪纪念塔 → 松花江</b><p>百年面包石步行街，免费；马迭尔冰棍 ¥5/根，零下 25℃ 边走边啃；江面冰雪嘉年华入场免费，项目另付。</p></div></li>
+        <li><time>12:00</time><div class="t-body"><b>午餐：老厨家锅包肉</b><p>人均 ¥50–60；不想排队就吃华梅西餐厅（人均 ¥80）或东方饺子王。</p></div></li>
+        <li><time>14:00</time><div class="t-body"><b>入住、休整</b><p>洗热水澡、补一觉，把火车上的疲惫缓过来。</p></div></li>
+        <li><time>15:30</time><div class="t-body"><b>圣·索菲亚教堂</b><p>步行约 15 分钟；外观免费，内部参观 ¥20/人，看穹顶壁画与历史展，约 40 分钟。亮灯后夜景更好看。</p></div></li>
+        <li><time>16:40</time><div class="t-body"><b>兆麟公园冰灯艺术游园会</b><p>步行约 15 分钟，<strong>免费</strong>，约 10:00–21:00，310 余处冰雪景观，17 点后亮灯最出片。</p></div></li>
+        <li><time>18:00</time><div class="t-body"><b>晚餐：铁锅炖</b><p>两人约 ¥150–180（铁锅炖大鹅 / 排骨 + 贴饼子 + 酸菜），饭后逛中央大街夜景。</p></div></li>
+        <li><time>20:30</time><div class="t-body"><b>回酒店</b><p>泡脚、贴暖宝宝，手机充满电，第二天早起去虎林园。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 约 <b>¥342</b></span><span>地铁 12 · 门票 40 · 餐饮 290</span><span>住 ①</span></p>
+    </article>
+
+    <!-- D4 -->
+    <article class="chapter reveal" id="d4">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">04</span>
+        <div>
+          <p class="chap-eyebrow">Day 4 · 1月22日 周五 · 冰雪核心日</p>
+          <h3 class="chap-title">东北虎林园 → 冰雪大世界 14:00–21:00</h3>
+        </div>
+      </div>
+      <p class="chap-lede">两个地方都在松北，相距 10–15 分钟车程。冰雪大世界下午入园，白天看冰雕、傍晚看亮灯、晚上看夜景，一张票看三回。</p>
+      <ol class="timeline">
+        <li><time>08:00</time><div class="t-body"><b>早餐</b><p>酒店含早最好；不含就在中央大街附近吃包子豆浆，两人 ¥20–25。</p></div></li>
+        <li><time>08:40</time><div class="t-body"><b>打车去东北虎林园</b><p>约 20–25 分钟，¥25–30/车；或地铁 2 号线到冰雪大世界站再打车 8 分钟。冬季 8:30–16:30，16:00 停止入园，上午老虎更活跃。</p></div></li>
+        <li><time>09:10</time><div class="t-body"><b>东北虎林园</b><p>门票 ¥90/人 + 观光车约 ¥20/人，坐观光车进放养区看东北虎，约 1.5–2 小时。投喂肉条另付费，可不买。</p></div></li>
+        <li><time>11:30</time><div class="t-body"><b>午餐</b><p>虎林园附近或松北世茂大道一带，两人 ¥60–80。</p></div></li>
+        <li><time>13:20</time><div class="t-body"><b>去冰雪大世界</b><p>打车 10–15 分钟，约 ¥15；14:00 前入园。</p></div></li>
+        <li><time>14:00</time><div class="t-body"><b>第二十八届哈尔滨冰雪大世界</b><p>标准成人票 <strong>¥328/人</strong>（12/24 起原价，优待票 ¥240），125 万㎡：主塔“梦想之树”、超级冰滑梯、冰雕群与演艺。官方公众号提前买票并选入园日。</p></div></li>
+        <li><time>17:00</time><div class="t-body"><b>亮灯 + 夜景</b><p>16:30 左右亮灯，17:00–17:40 蓝调时刻拍主塔最好看；园内晚餐约 ¥80，价格偏贵可自带面包。</p></div></li>
+        <li><time>20:30</time><div class="t-body"><b>出园回酒店</b><p>地铁 2 号线 冰雪大世界站 → 中央大街站，2 站，¥2/人，约 10 分钟；人多时预留 20 分钟进站。</p></div></li>
+        <li><time>21:15</time><div class="t-body"><b>夜宵、休息</b><p>中央大街吃碗热馄饨或回酒店泡面，贴暖宝宝睡觉。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 约 <b>¥1,166</b></span><span>门票 876 · 打车 50 · 餐饮 240</span><span>住 ②</span></p>
+    </article>
+
+    <!-- D5 -->
+    <article class="chapter reveal" id="d5">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">05</span>
+        <div>
+          <p class="chap-eyebrow">Day 5 · 1月23日 周六 · 历史与老城</p>
+          <h3 class="chap-title">731 陈列馆 → 老道外 · 中华巴洛克 → 师大夜市</h3>
+        </div>
+      </div>
+      <p class="chap-lede">上午一段沉重的历史，下午回到老道外的市井烟火，晚上用一顿夜市收尾。</p>
+      <ol class="timeline">
+        <li><time>07:50</time><div class="t-body"><b>早餐</b><p>酒店或中央大街附近。</p></div></li>
+        <li><time>08:40</time><div class="t-body"><b>地铁去 731 陈列馆</b><p>2 号线中央大街 → 博物馆 换 1 号线 → 新疆大街，约 40 分钟，¥4–5/人；出站步行约 10 分钟。</p></div></li>
+        <li><time>09:30</time><div class="t-body"><b>侵华日军第七三一部队罪证陈列馆</b><p><strong>免费</strong>，周二至周日 9:00–17:00（16:00 停止入馆），周一闭馆；提前 1–7 天在官方公众号或“畅游哈尔滨”小程序实名预约，带身份证。参观约 2 小时，馆内保持安静。</p></div></li>
+        <li><time>11:40</time><div class="t-body"><b>打车去老道外</b><p>约 25–30 分钟，¥30–35。</p></div></li>
+        <li><time>12:15</time><div class="t-body"><b>老道外午餐</b><p>张包铺排骨包子、老鼎丰糕点、北三市场小吃、砂锅油饼，两人 ¥60–80。</p></div></li>
+        <li><time>13:30</time><div class="t-body"><b>中华巴洛克历史文化街区</b><p><strong>免费</strong>，国内现存面积最大的中华巴洛克建筑群：砖墙雕花、老招牌、老字号，慢慢走 1.5–2 小时。</p></div></li>
+        <li><time>15:40</time><div class="t-body"><b>回中央大街</b><p>打车约 10–15 分钟，¥12–15。</p></div></li>
+        <li><time>17:30</time><div class="t-body"><b>师大夜市</b><p>地铁 1 号线 和兴路站，人均 ¥30–40：烤冷面、锅包鸡柳、蒜薹羊排、大白梨；不想跑远就在中央大街吃。</p></div></li>
+        <li><time>20:00</time><div class="t-body"><b>回酒店</b><p>收拾好滑雪要用的东西：备用袜、手套、护脸，明天早起去亚布力。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 约 <b>¥286</b></span><span>地铁 16 · 打车 90 · 餐饮 180</span><span>住 ③</span></p>
+    </article>
+  </section>
+
+  <!-- D6 亚布力 -->
+  <section class="section" id="d6">
+    <article class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">06</span>
+        <div>
+          <p class="chap-eyebrow">Day 6 · 1月24日 周日 · 亚布力滑雪一日游</p>
+          <h3 class="chap-title">高铁 1 小时，去亚布力滑一天雪</h3>
+        </div>
+      </div>
+      <p class="chap-lede">多出来的第一天，交给亚布力。早上 8:40 从哈尔滨西出发，9:51 到亚布力西，滑到下午 3 点半，17:11 的高铁回哈尔滨，晚上还能在中央大街吃顿热乎的。</p>
+      <ol class="timeline">
+        <li><time>07:20</time><div class="t-body"><b>早餐</b><p>酒店或中央大街。</p></div></li>
+        <li><time>07:50</time><div class="t-body"><b>去哈尔滨西站</b><p>地铁 2 号线 → 珠江路 换 3 号线，约 35 分钟，¥3/人；打车约 25 分钟 ¥28。</p></div></li>
+        <li><time>08:40</time><div class="t-body"><b>K519 哈尔滨西 → 亚布力西</b><p>09:51 到，1 小时 11 分，二等座 <strong>¥83/人</strong>。</p></div></li>
+        <li><time>10:00</time><div class="t-body"><b>亚布力西站 → 滑雪场</b><p>接驳车或打车约 25–30 分钟，¥20–30/人（包车 ¥80–100）。</p></div></li>
+        <li><time>10:30</time><div class="t-body"><b>亚布力滑雪</b><p>新体委、云鼎、阳光度假村任选；半天 / 全天含雪具约 ¥180–300，预算按 <strong>¥240/人</strong>。新手选初级道，雪服、头盔、雪镜可租（¥50–80）。</p></div></li>
+        <li><time>12:30</time><div class="t-body"><b>雪场午餐</b><p>¥40–50/人，雪场餐厅偏贵，可自带面包和热水。</p></div></li>
+        <li><time>15:45</time><div class="t-body"><b>离开雪场，回亚布力西站</b><p>预留 40 分钟车程，别卡点。</p></div></li>
+        <li><time>17:11</time><div class="t-body"><b>K7980 亚布力西 → 哈尔滨西</b><p>18:32 到，1 小时 21 分，¥83/人。</p></div></li>
+        <li><time>19:00</time><div class="t-body"><b>晚餐</b><p>中央大街附近，两人约 ¥100；回酒店泡个脚。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 约 <b>¥1,092</b></span><span>高铁 332 · 接驳 80 · 滑雪 480 · 餐饮 200</span><span>住 ④</span></p>
+    </article>
+  </section>
+
+  <!-- D7 -->
+  <section class="section" id="d7">
+    <article class="chapter reveal">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">07</span>
+        <div>
+          <p class="chap-eyebrow">Day 7 · 1月25日 周一 · 雪博会、洗浴、夜车返程</p>
+          <h3 class="chap-title">上午看雪雕，下午泡澡，晚上 21:30 上车</h3>
+        </div>
+      </div>
+      <p class="chap-lede">多出来的第二天：上午去太阳岛看雪博会，下午体验东北洗浴，晚上从容上 Z238。12:00 前退房，行李寄存在酒店前台。</p>
+      <ol class="timeline">
+        <li><time>08:00</time><div class="t-body"><b>早餐 + 退房寄存行李</b><p>房费结清，行李寄存在前台，晚上回来取。</p></div></li>
+        <li><time>08:50</time><div class="t-body"><b>地铁去太阳岛</b><p>2 号线 中央大街站 → 太阳岛站，¥2/人，约 10 分钟。</p></div></li>
+        <li><time>09:10</time><div class="t-body"><b>第 39 届太阳岛雪博会</b><p>12 月 23 日试开园，150 万㎡、260 余处雪雕；600 米雪圈滑道等多数游乐项目入园后免费。门票以官方为准，预算按 <strong>¥68/人</strong>。游览 3–3.5 小时。</p></div></li>
+        <li><time>12:40</time><div class="t-body"><b>回中央大街午餐</b><p>两人 ¥70 左右。</p></div></li>
+        <li><time>14:00</time><div class="t-body"><b>东北洗浴</b><p>水逸汇（南岗花园街，近哈站）、哈溪水汇（哈西）等，门票 + 搓澡约 <strong>¥100/人</strong>，含汗蒸、休息大厅、水果饮料；行李可寄存。</p></div></li>
+        <li><time>17:30</time><div class="t-body"><b>早晚餐 + 买特产</b><p>中央大街：东方饺子王 / 老昌春饼，两人 ¥80–100；秋林里道斯红肠、大列巴、马迭尔冰棍带走。</p></div></li>
+        <li><time>19:30</time><div class="t-body"><b>取行李 → 哈尔滨西站</b><p>地铁 2 号线 中央大街 → 珠江路 换 3 号线，约 35 分钟，¥3/人；或打车 25 分钟 ¥28。提前 1 小时到站。</p></div></li>
+        <li><time>21:30</time><div class="t-body"><b>Z238 发车（硬座 ¥348/人）</b><p>次日 08:30 到广州白云。35 小时硬座：U 型枕、护腰、拖鞋、耳塞、自热饭、保温杯；每 1–2 小时起身走动。开售同时挂硬卧候补（¥586），候补到就升。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 约 <b>¥720</b></span><span>地铁 14 · 门票 136 · 洗浴 200 · 餐饮 170 · 特产另计</span></p>
+    </article>
+
+    <!-- D8 -->
+    <article class="chapter reveal" id="d8">
+      <div class="chap-head">
+        <span class="chap-num" aria-hidden="true">08</span>
+        <div>
+          <p class="chap-eyebrow">Day 8 · 1月26日 周二 · 到家</p>
+          <h3 class="chap-title">08:30 到广州白云，11:00 前回到中山</h3>
+        </div>
+      </div>
+      <p class="chap-lede">下车换地铁，接 10 点的城际，上午就能到家。</p>
+      <ol class="timeline">
+        <li><time>08:30</time><div class="t-body"><b>抵达广州白云站</b><p>出站进地铁：12 号线（浔峰岗方向）→ 白云文化广场 换 2 号线（广州南站方向）→ 广州南站，约 55–60 分钟，¥7/人。</p></div></li>
+        <li><time>09:45</time><div class="t-body"><b>广州南 → 中山</b><p>广珠城际 C 字头，¥40/人，26–40 分钟；买 10:00–10:20 的班次。</p></div></li>
+        <li><time>10:40</time><div class="t-body"><b>到家</b><p>行程结束。</p></div></li>
+      </ol>
+      <p class="chap-foot"><span>今日两人 <b>¥188</b></span><span>当天上午到家</span></p>
+    </article>
+  </section>
+
+  <!-- BUDGET -->
+  <section class="section reveal" id="budget">
+    <p class="kicker">Budget</p>
+    <h2 class="section-title">钱花在哪</h2>
+    <p class="section-lede">去程硬卧、返程硬座、中央大街 4 晚；多出来的两天，一天给了亚布力，一天给了雪博会和洗浴。</p>
+    <div class="seg" role="group" aria-label="预算口径">
+      <button type="button" data-scope="pp" aria-pressed="true">人均</button>
+      <button type="button" data-scope="total" aria-pressed="false">两人合计</button>
+    </div>
+    <ul class="ledger" id="ledger">
+      <li><span class="l-name">去程大交通<span class="l-desc">城际 40 + 地铁 7 + Z236 硬卧 586</span></span><span class="l-amt" data-pp="¥633" data-total="¥1,266">¥633</span></li>
+      <li><span class="l-name">返程大交通<span class="l-desc">Z238 硬座 348 + 地铁 7 + 城际 40</span></span><span class="l-amt" data-pp="¥395" data-total="¥790">¥395</span></li>
+      <li><span class="l-name">住宿<span class="l-desc">4 晚（D3–D6）× ¥280/间 ÷ 2 人</span></span><span class="l-amt" data-pp="¥560" data-total="¥1,120">¥560</span></li>
+      <li><span class="l-name">市内交通<span class="l-desc">地铁公交 40 + 打车分摊 60</span></span><span class="l-amt" data-pp="¥100" data-total="¥200">¥100</span></li>
+      <li><span class="l-name">门票<span class="l-desc">冰雪大世界 328 + 虎林园 90 + 观光车 20 + 圣索菲亚 20 + 雪博会 68 + 亚布力滑雪 240；731、兆麟公园 0</span></span><span class="l-amt" data-pp="¥766" data-total="¥1,532">¥766</span></li>
+      <li><span class="l-name">亚布力往返<span class="l-desc">高铁 K519 / K7980 往返 166 + 雪场接驳 40</span></span><span class="l-amt" data-pp="¥206" data-total="¥412">¥206</span></li>
+      <li><span class="l-name">洗浴<span class="l-desc">门票 + 搓澡（中档）</span></span><span class="l-amt" data-pp="¥100" data-total="¥200">¥100</span></li>
+      <li><span class="l-name">餐饮<span class="l-desc">8 天 × ¥85/天，含车上 2 天简餐</span></span><span class="l-amt" data-pp="¥680" data-total="¥1,360">¥680</span></li>
+      <li class="total"><span class="l-name" id="ledger-total-label">人均合计</span><span class="l-amt" id="ledger-total" data-pp="¥3,440" data-total="¥6,880">¥3,440</span></li>
+    </ul>
+
+    <h3 class="section-title" style="font-size:clamp(22px,3vw,28px);margin-top:52px">省钱开关</h3>
+    <p class="section-lede">从 ¥3,440 一路减到 ¥2,596；建议只开 ①–③，人均约 ¥2,870。</p>
+    <ul class="ledger">
+      <li class="save"><span class="l-name">① 亚布力改市内<span class="l-desc">不去亚布力，D6 换成黑龙江省博物馆（免费）+ 中央大街深度 + 洗浴；省滑雪 240 + 高铁 166 + 接驳 40</span></span><span class="l-amt">−¥446</span></li>
+      <li class="save"><span class="l-name">② 洗浴降档<span class="l-desc">社区型 / 老牌浴池基础门票 + 搓澡，约 ¥60</span></span><span class="l-amt">−¥40</span></li>
+      <li class="save"><span class="l-name">③ 住宿换位置<span class="l-desc">住道外 / 南岗地铁沿线，¥240/晚</span></span><span class="l-amt">−¥80</span></li>
+      <li class="save"><span class="l-name">④ 餐饮控制<span class="l-desc">¥75/天：早市 + 夜市小吃，少下馆子</span></span><span class="l-amt">−¥80</span></li>
+      <li class="save"><span class="l-name">⑤ 不去虎林园<span class="l-desc">改兆麟公园免费冰灯 + 松花江冰雪嘉年华</span></span><span class="l-amt">−¥110</span></li>
+      <li class="save"><span class="l-name">⑥ 圣索菲亚只看外观<span class="l-desc">不进教堂内部</span></span><span class="l-amt">−¥20</span></li>
+      <li class="save"><span class="l-name">⑦ 雪博会不去<span class="l-desc">改松花江边 + 中华巴洛克慢逛</span></span><span class="l-amt">−¥68</span></li>
+      <li class="total"><span class="l-name">全开后人均</span><span class="l-amt">¥2,596</span></li>
+    </ul>
+    <p class="note"><b>两个口径提醒：</b>① 若候补到 Z238 硬卧（+¥238/人），总预算按 <b>人均 ¥3,678、两人 ¥7,356</b> 准备，35 小时硬座变硬卧；② 雪博会第 39 届票价以官方为准，预算按上届标准票 ¥68 估。</p>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section reveal" id="book">
+    <p class="kicker">Booking</p>
+    <h2 class="section-title">什么时候抢什么</h2>
+    <p class="section-lede">预售期 15 天。去程票 1 月 5 日开售，返程票 1 月 9 日开售，都是春运前的紧俏方向，开售即抢。</p>
+    <ul class="book">
+      <li><span class="b-date">1月5日 · 开售</span><p class="b-title">抢 1月19日 Z236 硬卧 ×2</p><p class="b-desc">没抢到立刻候补，同时看 N227 硬卧（¥595，第三日 14:50 到哈尔滨站）</p><span class="b-amt">¥1,172</span></li>
+      <li><span class="b-date">1月9日 · 开售</span><p class="b-title">抢 1月23日 Z238 硬座 ×2，同时挂硬卧候补</p><p class="b-desc">硬卧实测极少放票；候补到就升，没候补到硬座也够用</p><span class="b-amt">¥696（硬卧候补另 +¥476）</span></li>
+      <li><span class="b-date">提前 2–3 周</span><p class="b-title">订中央大街经济连锁 4 晚</p><p class="b-desc">1/21 入住、1/25 退房；选“入住前可免费取消”，冰雪季越早越便宜</p><span class="b-amt">¥1,120</span></li>
+      <li><span class="b-date">1月15日 前后</span><p class="b-title">买冰雪大世界 1月22日门票 ×2</p><p class="b-desc">“哈尔滨冰雪大世界”官方公众号 / 小程序，需选入园日</p><span class="b-amt">¥656</span></li>
+      <li><span class="b-date">1月16日 起</span><p class="b-title">预约 731 陈列馆 1月23日 ×2</p><p class="b-desc">免费，提前 1–7 天实名预约，周一闭馆</p><span class="b-amt">¥0</span></li>
+      <li><span class="b-date">1月20日 前后</span><p class="b-title">买亚布力高铁 K519 / K7980 ×2 与滑雪票</p><p class="b-desc">高铁票 12306；滑雪票在各雪场公众号或美团提前订，比现场便宜</p><span class="b-amt">¥812</span></li>
+    </ul>
+    <p class="note"><b>Z112 要不要等：</b>它 06:30 从广州白云发车、次日 17:28 到哈尔滨西，硬卧 ¥576，比 Z236 多半天游玩，但要前夜住广州白云站旁（¥150–180/间），且目前“列车运行图调整，暂停发售”。1 月 5 日开售时先查一眼，恢复了再换方案。</p>
+  </section>
+
+  <!-- GEAR -->
+  <section class="section reveal" id="gear">
+    <p class="kicker">Gear &amp; Notes</p>
+    <h2 class="section-title">零下二十五度怎么活</h2>
+    <p class="section-lede">哈尔滨 1 月下旬白天 -10 ~ -15℃，夜间 -22 ~ -28℃，极端可到 -30℃。冷不是问题，穿错才是。</p>
+    <div class="cols">
+      <div>
+        <h3>穿在身上</h3>
+        <ul>
+          <li><b>长款羽绒服</b>（充绒 250–300g+），最好带帽</li>
+          <li><b>保暖内衣 + 抓绒 / 毛衣</b>，防风裤或羽绒裤，别单穿牛仔裤</li>
+          <li><b>防滑雪地靴 + 厚羊毛袜</b>，鞋买大一号垫羊毛垫</li>
+          <li><b>护耳帽、围巾、面罩</b>，触屏手套 + 一副备用手套</li>
+          <li><b>暖宝宝</b>贴腰、脚底、手机背面；保温杯、润唇膏、墨镜</li>
+          <li><b>充电宝</b>（≤20000mAh），手机相机贴身内袋放</li>
+        </ul>
+      </div>
+      <div>
+        <h3>避坑与提醒</h3>
+        <ul>
+          <li><b>周一闭馆</b>：731 陈列馆、黑龙江省博物馆；行程已避开</li>
+          <li><b>731 要预约</b>：免费但提前 1–7 天实名预约，16:00 停止入馆</li>
+          <li><b>冰雪大世界</b>只在官方公众号买，14:00 入园最划算</li>
+          <li><b>虎林园</b> 16:00 停止入园，上午去老虎更活跃</li>
+          <li><b>亚布力</b>滑雪票含雪具但不含雪服雪镜，提前问清；回程高铁别卡点</li>
+          <li><b>打车</b>用网约车或正规出租车，火车站外拉客的“包车”不理会</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><b>备选：</b>Z236 硬卧没抢到 → N227（18:19 发，第三日 14:50 到哈尔滨站，硬卧 ¥595）；Z238 硬座没票 → Z114（哈尔滨西 10:30 发，次日 20:55 到广州白云，硬座 ¥341）或 N228（哈尔滨 20:59 发，第三日 14:26 到，硬卧 ¥595 偶有票）；不想去亚布力 → 见省钱开关 ①。</p>
+  </section>
+</main>
+
+<footer>
+  数据来源：中国铁路 12306 官网 / 余票接口（2026-12-20 实测，查询日期 2026-12-25、2027-01-02）；哈尔滨冰雪大世界（第二十八届 2026-12-16 开园，标准成人票 12/24 起 ¥328）；太阳岛雪博会（第 39 届 12 月 23 日试开园）；侵华日军第七三一部队罪证陈列馆、东北虎林园、圣索菲亚教堂、兆麟公园冰灯游园会公开信息。票价、时刻与开放时间可能随调图与季节调整，出行前以 12306 及景区官方公告为准。<br>
+  设计：ui-ux-pro-max 生成设计系统（Aurora UI · Scroll-Triggered Storytelling）· oil-ui 方向与截图审查 · apple-design 对比度校验（全部文字组合 ≥ 4.5:1）。
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce||!('IntersectionObserver' in window)){
+    reveals.forEach(function(el){el.classList.add('in');});
+  }else{
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target);}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    reveals.forEach(function(el){ro.observe(el);});
+  }
+
+  /* scroll spy for toc */
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function setCurrent(id){
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','true');}
+      else{a.removeAttribute('aria-current');}
+    });
+  }
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ setCurrent(en.target.id); } });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    targets.forEach(function(t){ if(t){ so.observe(t); } });
+  }
+
+  /* budget scope toggle */
+  var seg=document.querySelector('.seg');
+  if(seg){
+    var btns=[].slice.call(seg.querySelectorAll('button'));
+    var amts=[].slice.call(document.querySelectorAll('#ledger .l-amt, #ledger-total'));
+    var totalLabel=document.getElementById('ledger-total-label');
+    seg.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var scope=b.getAttribute('data-scope');
+      btns.forEach(function(x){x.setAttribute('aria-pressed', x===b ? 'true':'false');});
+      amts.forEach(function(el){
+        var v=el.getAttribute('data-'+scope); if(v) el.textContent=v;
+      });
+      if(totalLabel) totalLabel.textContent = scope==='pp' ? '人均合计' : '两人合计';
+    });
+  }
+})();
+</script>
+</body>
+</html>
